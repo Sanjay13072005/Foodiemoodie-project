@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slot Machine</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #000;
+            color: #fff;
+        }
+        h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        #reels img {
+            width: 200px;
+            height: 200px;
+            margin: 10px;
+            border: 3px solid gold;
+        }
+        #result {
+            font-size: 36px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        #spin-button, #emotion-page-button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            font-size: 18px;
+            cursor: pointer;
+            background-color: #f39c12;
+            border: none;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <h1>Slot Machine</h1>
+    <div id="reels"></div>
+    <div id="result"></div>
+    <button id="spin-button">Spin</button>
+    <button id="emotion-page-button">Back to Emotion Detection</button>
+
+    <script>
+        // Button to trigger the slot machine spin
+        document.getElementById("spin-button").onclick = function() {
+            fetch('/spin')
+                .then(response => response.json())
+                .then(data => {
+                    const reels = data.reels;
+                    document.getElementById('reels').innerHTML = `
+                        <img src="/static/casino_images/${reels[0].image}" alt="Reel 1">
+                        <img src="/static/casino_images/${reels[1].image}" alt="Reel 2">
+                        <img src="/static/casino_images/${reels[2].image}" alt="Reel 3">
+                    `;
+
+                    // Display win/loss message
+                    if (data.result === 'win') {
+                        document.getElementById('result').innerHTML = "The food is full free!";
+                    } else if (data.result === 'partial') {
+                        document.getElementById('result').innerHTML = "Discounted by 25%!";
+                    } else {
+                        document.getElementById('result').innerHTML = "Better luck next time!";
+                    }
+                })
+                .catch(error => {
+                    document.getElementById('result').innerHTML = `<span class="highlight">Error</span>: Slot machine game failed`;
+                });
+        };
+
+        // Button to navigate back to the Emotion Detection page
+        document.getElementById("emotion-page-button").onclick = function() {
+            window.location.href = "/";
+        };
+    </script>
+</body>
+</html>

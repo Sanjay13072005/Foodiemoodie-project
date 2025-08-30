@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotion-Based Food Recommendation & Slot Machine</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-image: url('https://as1.ftcdn.net/v2/jpg/02/97/67/70/1000_F_297677001_zX7ZzRq8DObUV5IWTHAIhAae6DuiEQh4.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: #fff;
+        }
+        h1 {
+            margin-bottom: 20px;
+            font-size: 36px;
+            text-shadow: 2px 2px 5px #000;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            background-color: #8fa738;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin: 10px;
+        }
+        button:hover {
+            background-color: #45a049;
+            transform: scale(1.05);
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 24px;
+            text-align: center;
+            font-weight: bold;
+        }
+        #reels img {
+            width: 120px;
+            height: 120px;
+            border: 2px solid #FFD700;
+            border-radius: 10px;
+            margin: 5px;
+        }
+        .highlight {
+            font-style: italic;
+            color: #FFD700;
+            font-weight: bold;
+        }
+        #footer {
+            margin-top: 50px;
+            font-size: 14px;
+            color: #aaa;
+        }
+        /* Marquee Style */
+        #food-marquee {
+            width: 80%;
+            overflow: hidden;
+            margin-top: 20px;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            border-radius: 10px;
+        }
+        #food-marquee img {
+            width: 100px; /* Ensure same size */
+            height: 100px; /* Fixed height */
+            margin-right: 10px; /* Space between images */
+            vertical-align: middle;
+            border-radius: 8px;
+            border: 2px solid #FFD700;
+            object-fit: cover; /* Ensures proper fitting */
+        }
+        #food-marquee-content {
+            display: flex;
+            white-space: wrap;
+            animation: scroll 20s linear infinite;  
+        }
+        @keyframes scroll {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-100%); }
+        }
+</style>
+</head>
+<body>
+    <h1>Emotion-Based <span class="highlight">Food Recommendation</span> & Slot Machine</h1>
+
+    <button id="capture-button" onclick="captureEmotionAndRecommend()">Capture <span class="highlight">Emotion</span></button>
+    <button id="spin-button" onclick="startSlotGame()">Play <span class="highlight">Slot Machine</span></button>
+    
+    <div id="result"></div>
+    <div id="reels"></div>
+
+    <!-- Marquee for Food Images -->
+    <div id="food-marquee">
+        <div id="food-marquee-content">
+            <img src="/static/Marquee/download_1.jpg" alt="Burger">
+            <img src="/static/Marquee/download_2.jpg" alt="Pizza">
+            <img src="/static/Marquee/download_3.jpg" alt="Ice cream">
+            <img src="/static/Marquee/download_4.jpg" alt="Sushi">
+            <img src="/static/Marquee/download_5.jpg" alt="Taco">
+            <img src="/static/Marquee/download_6.jpg" alt="Cake">
+            <img src="/static/Marquee/download_7.jpg" alt="Wings">
+            <!-- Duplicate images for a seamless transition -->
+            <img src="/static/Marquee/download_1.jpg" alt="Burger">
+            <img src="/static/Marquee/download_2.jpg" alt="Pizza">
+            <img src="/static/Marquee/download_3.jpg" alt="Ice cream">
+            <img src="/static/Marquee/download_4.jpg" alt="Sushi">
+            <img src="/static/Marquee/download_5.jpg" alt="Taco">
+            <img src="/static/Marquee/download_6.jpg" alt="Cake">
+            <img src="/static/Marquee/download_7.jpg" alt="Wings">
+        </div>
+    </div>
+
+    <div id="footer">
+        Designed for an interactive experience of emotion-based food recommendations and casual gaming fun.
+    </div>
+
+    <script>
+        // Function to capture emotion and automatically display food recommendation
+        function captureEmotionAndRecommend() {
+            fetch('/capture_emotion', { method: 'POST' }) // Call the correct backend route
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('result').innerHTML = `Detected <span class="highlight">Emotion</span>: ${data.emotion}<br>Recommended <span class="highlight">Food</span>: ${data.food}`;
+                })
+                .catch(error => {
+                    document.getElementById('result').innerHTML = `<span class="highlight">Error</span>: Could not detect emotion`;
+                });
+        }
+
+        // Function to redirect to slot machine page
+        function startSlotGame() {
+            window.location.href = '/slot_machine';  // Redirect to the slot machine page
+        }
+    </script>
+</body>
+</html>
